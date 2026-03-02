@@ -1,0 +1,322 @@
+.app-root {
+  position: relative;
+  isolation: isolate;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.background-gradient {
+  position: absolute;
+  inset: -40px;
+  background:
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.22), transparent 55%),
+    radial-gradient(circle at bottom, rgba(251, 113, 133, 0.2), transparent 60%);
+  filter: blur(2px);
+  opacity: 0.9;
+  z-index: -2;
+}
+
+.animation-layer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.greeting-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  padding: 2.5rem 2.75rem 2.75rem;
+  border-radius: 1.75rem;
+  background: rgba(15, 23, 42, 0.92);
+  box-shadow:
+    0 24px 80px rgba(15, 23, 42, 0.85),
+    0 0 0 1px rgba(148, 163, 184, 0.25);
+  backdrop-filter: blur(18px);
+  color: #e5e7eb;
+  text-align: center;
+}
+
+.greeting-header {
+  margin-bottom: 1.75rem;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 2.25rem;
+  letter-spacing: 0.04em;
+  background: linear-gradient(120deg, #38bdf8, #a855f7, #fb7185);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.app-subtitle {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  font-size: 0.98rem;
+  color: #9ca3af;
+}
+
+.greeting-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: stretch;
+}
+
+.form-label {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  text-align: left;
+}
+
+.name-input {
+  border-radius: 0.9rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  background: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+  outline: none;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background-color 140ms ease,
+    transform 140ms ease;
+}
+
+.name-input::placeholder {
+  color: #6b7280;
+}
+
+.name-input:focus {
+  border-color: #38bdf8;
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.3),
+    0 16px 40px rgba(15, 23, 42, 0.8);
+  background: rgba(15, 23, 42, 0.98);
+  transform: translateY(-1px);
+}
+
+.greet-button {
+  margin-top: 0.35rem;
+  border-radius: 999px;
+  border: none;
+  padding: 0.85rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0b1120;
+  background: linear-gradient(120deg, #38bdf8, #a855f7, #fb7185);
+  cursor: pointer;
+  box-shadow:
+    0 16px 40px rgba(8, 47, 73, 0.75),
+    0 0 0 1px rgba(15, 23, 42, 0.7);
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    filter 140ms ease,
+    opacity 140ms ease;
+}
+
+.greet-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 22px 60px rgba(8, 47, 73, 0.9),
+    0 0 0 1px rgba(15, 23, 42, 0.8);
+}
+
+.greet-button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+  box-shadow:
+    0 8px 26px rgba(8, 47, 73, 0.8),
+    0 0 0 1px rgba(15, 23, 42, 0.85);
+}
+
+.greet-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
+.greeting-output {
+  min-height: 2.4rem;
+  margin-top: 1.9rem;
+}
+
+.greeting-text {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #f9fafb;
+  text-shadow: 0 10px 35px rgba(15, 23, 42, 0.9);
+}
+
+@media (max-width: 640px) {
+  .greeting-card {
+    padding: 2.1rem 1.6rem 2.2rem;
+    border-radius: 1.4rem;
+  }
+
+  .app-title {
+    font-size: 1.8rem;
+  }
+}
+
+.animation-base {
+  position: absolute;
+  inset: -80px;
+  pointer-events: none;
+}
+
+.confetti::before,
+.confetti::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 10% 20%, #facc15 0, transparent 38%),
+    radial-gradient(circle at 80% 20%, #38bdf8 0, transparent 40%),
+    radial-gradient(circle at 20% 80%, #22c55e 0, transparent 40%),
+    radial-gradient(circle at 70% 75%, #fb7185 0, transparent 35%);
+  background-size: 120px 120px;
+  animation: confetti-fall 1.2s ease-out forwards;
+  mix-blend-mode: screen;
+  opacity: 0.98;
+}
+
+.confetti::after {
+  filter: blur(1px);
+}
+
+@keyframes confetti-fall {
+  from {
+    transform: translate3d(0, -18%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(0, 10%, 0) rotate(4deg);
+    opacity: 0;
+  }
+}
+
+.party-popper {
+  overflow: visible;
+}
+
+.party-popper::before,
+.party-popper::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background-image: conic-gradient(
+    from 180deg,
+    #38bdf8,
+    #a855f7,
+    #fb7185,
+    #facc15,
+    #22c55e,
+    #38bdf8
+  );
+  transform: translateX(-50%) scale(0);
+  animation: popper-burst 0.9s ease-out forwards;
+  filter: drop-shadow(0 18px 50px rgba(15, 23, 42, 0.95));
+}
+
+.party-popper::after {
+  filter: blur(4px);
+  opacity: 0.65;
+}
+
+@keyframes popper-burst {
+  0% {
+    transform: translateX(-50%) scale(0.2);
+    opacity: 0;
+  }
+  35% {
+    transform: translateX(-50%) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1.4);
+    opacity: 0;
+  }
+}
+
+.glow-burst::before {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 0, #f97316 0, transparent 55%),
+    radial-gradient(circle at 10% 90%, #a855f7 0, transparent 55%),
+    radial-gradient(circle at 90% 100%, #38bdf8 0, transparent 50%);
+  filter: blur(10px);
+  opacity: 0.9;
+  animation: glow-pulse 1.4s ease-out forwards;
+}
+
+@keyframes glow-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+.water-bubbles::before,
+.water-bubbles::after {
+  content: '';
+  position: absolute;
+  inset: 16%;
+  background-image: radial-gradient(circle at 10% 90%, #0ea5e9 0, transparent 40%),
+    radial-gradient(circle at 30% 70%, #22d3ee 0, transparent 38%),
+    radial-gradient(circle at 65% 80%, #38bdf8 0, transparent 40%),
+    radial-gradient(circle at 85% 60%, #a855f7 0, transparent 40%);
+  background-size: 140px 140px;
+  opacity: 0.95;
+  animation: bubble-rise 1.4s ease-out forwards;
+}
+
+.water-bubbles::after {
+  filter: blur(3px);
+  opacity: 0.7;
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translate3d(0, 22%, 0) scale(0.9);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -6%, 0) scale(1.05);
+    opacity: 0;
+  }
+}
